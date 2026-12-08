@@ -10,6 +10,7 @@ const Navbar = () => {
                     <li><Link href={`/`}>Home</Link></li>
                     <li><Link href={`/destination`}>Destination</Link></li>
                     <li><Link href={`/my-booking`}>My booking</Link></li>
+                    <li><Link href={`/add-destination`}>Add Destination</Link></li>
                 </ul>
                 <div>
                     <Image src={logo} alt="logo" height={200} width={200}></Image>
