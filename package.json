@@ -17,6 +17,7 @@
     "react-icons": "^5.7.0"
   },
   "devDependencies": {
+    "@gravity-ui/icons": "^2.24.1",
     "@tailwindcss/turbopack": "4.3.3",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^10",
