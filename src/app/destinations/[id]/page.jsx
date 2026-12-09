@@ -1,3 +1,4 @@
+import { DeleteModal } from "@/components/DeleteModal";
 import { EditModal } from "@/components/EditModal";
 import { getSingleDestination } from "@/lib/data";
 import Image from "next/image";
@@ -16,8 +17,9 @@ const DestinationDetails = async({params}) => {
                 <p>Price: {price}</p>
                 <p>Description: {description}</p>
             </div>
-            <div className="w-6/12 mx-auto my-5 ">
+            <div className="w-6/12 mx-auto my-5 space-x-3">
                 <EditModal destinationDetails={destinationDetails}></EditModal>
+                <DeleteModal destinationDetails={destinationDetails}></DeleteModal>
             </div>
         </div>
     );

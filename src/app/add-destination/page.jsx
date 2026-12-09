@@ -1,6 +1,7 @@
 "use client"
 
 import { Card, FieldError, Input, Label, TextField, Select, ListBox, TextArea, Button } from "@heroui/react";
+import { redirect } from "next/navigation";
 import React from "react";
 
 const AddDestinationPage = () => {
@@ -19,7 +20,9 @@ const handleAddDestination = async(e)=>{
     })
 
     const data = await res.json()
-    console.log(data, "destination response data");
+    if(data.insertedId){
+      redirect('/destinations')
+    }
 }
 
   return (
