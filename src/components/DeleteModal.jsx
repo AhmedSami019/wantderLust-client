@@ -15,7 +15,6 @@ export function DeleteModal({destinationDetails}) {
         const data = await res.json()
         if(data.deletedCount){
             redirect('/destinations')
-            console.log(data, "data");
         }
     }
 

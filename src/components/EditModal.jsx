@@ -34,7 +34,6 @@ export function EditModal({ destinationDetails }) {
     event.preventDefault();
     const formData = new FormData(event.target);
     const updatedData = Object.fromEntries(formData.entries());
-    console.log(_id, updatedData, "from handler");
 
     // fetch
     const res = await fetch(`http://localhost:5000/destinations/${_id}`, {
