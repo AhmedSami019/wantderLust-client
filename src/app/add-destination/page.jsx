@@ -1,8 +1,10 @@
 "use client"
 
+import { authClient } from "@/lib/auth-client";
 import { Card, FieldError, Input, Label, TextField, Select, ListBox, TextArea, Button } from "@heroui/react";
 import { redirect } from "next/navigation";
 import React from "react";
+import { toast } from "react-toastify";
 
 const AddDestinationPage = () => {
 
@@ -11,16 +13,21 @@ const handleAddDestination = async(e)=>{
     e.preventDefault()
     const formData = new FormData(e.target)
     const destination = Object.fromEntries(formData.entries())
+
+    // token data
+    const {data: tokenData} = await authClient.token()
     const res = await fetch(`http://localhost:5000/destinations`, {
         method: "POST", 
         headers: {
-            'content-type': 'application/json'
+            'content-type': 'application/json',
+            authorization: `Bearer ${tokenData.token}`
         }, 
         body: JSON.stringify(destination)
     })
 
     const data = await res.json()
     if(data.insertedId){
+      toast.success("Destination added successfully")
       redirect('/destinations')
     }
 }

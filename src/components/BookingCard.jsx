@@ -28,6 +28,8 @@ const BookingCard = ({ destinationDetails }) => {
 
   // booking handler
   const handleBooking = async () => {
+    const {data: tokenData} = await authClient.token()
+    console.log(tokenData, "token data");
     const bookingData = {
       userId: user?.id,
       userName: user?.name,
@@ -43,6 +45,7 @@ const BookingCard = ({ destinationDetails }) => {
       method: "POST",
       headers: {
         "content-type": "application/json",
+        authorization : `Bearer ${tokenData?.token}`
       },
       body: JSON.stringify(bookingData),
     });

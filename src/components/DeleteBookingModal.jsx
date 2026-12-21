@@ -1,5 +1,6 @@
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 import { Button, Modal } from "@heroui/react";
 import { toast } from "react-toastify";
 
@@ -7,8 +8,12 @@ const DeleteBookingModal = ({ booking }) => {
     
   //   handler
   const handleCancelTrip = async () => {
+    const {data: tokenData } = await authClient.token()
     const res = await fetch(`http://localhost:5000/bookings/${booking._id}`, {
       method: "DELETE",
+      headers: {
+        authorization: `Bearer ${tokenData?.token}`
+      }
     });
     const data = await res.json();
     if (data.deletedCount) {

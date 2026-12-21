@@ -10,14 +10,19 @@ const getToken = async () => {
 };
 
 export const getDestinations = async () => {
-  const res = await fetch(`http://localhost:5000/destinations`);
+    const token = await getToken()
+  const res = await fetch(`https://wantder-lust-server.vercel.app/destinations`, {
+    headers: {
+        authorization : `Bearer ${token}`
+    }
+  });
   const data = await res.json();
   return data;
 };
 
 export const getSingleDestination = async (id) => {
     const token = await getToken()
-  const res = await fetch(`http://localhost:5000/destinations/${id}`, {
+  const res = await fetch(`https://wantder-lust-server.vercel.app/destinations/${id}`, {
     headers: {
       authorization: `Bearer ${token}`,
     },
@@ -27,7 +32,12 @@ export const getSingleDestination = async (id) => {
 };
 
 export const getMyBookings = async (id) => {
-  const res = await fetch(`http://localhost:5000/bookings/${id}`);
+    const token = await getToken()
+  const res = await fetch(`http://localhost:5000/bookings/${id}`, {
+    headers: {
+        authorization: `Bearer ${token}`
+    }
+  });
   const data = await res.json();
   return data;
 };

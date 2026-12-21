@@ -1,5 +1,6 @@
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 import { Envelope, PencilToLine } from "@gravity-ui/icons";
 import {
   Button,
@@ -15,6 +16,7 @@ import {
   useOverlayState,
   Select,
 } from "@heroui/react";
+import { toast } from "react-toastify";
 
 export function EditModal({ destinationDetails }) {
   const {
@@ -35,16 +37,20 @@ export function EditModal({ destinationDetails }) {
     const formData = new FormData(event.target);
     const updatedData = Object.fromEntries(formData.entries());
 
+    const { data: tokenData } = await authClient.token();
+
     // fetch
     const res = await fetch(`http://localhost:5000/destinations/${_id}`, {
       method: "PATCH",
       headers: {
         "content-type": "application/json",
+        authorization: `Bearer ${tokenData?.token}`
       },
       body: JSON.stringify(updatedData),
     });
     const data = await res.json();
     if (data.modifiedCount > 0) {
+      toast.success("Destination updated")
       state.close();
     }
   };
