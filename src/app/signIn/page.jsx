@@ -13,6 +13,7 @@ import {
 import { authClient } from "@/lib/auth-client";
 import { redirect } from "next/navigation";
 import { FcGoogle } from "react-icons/fc";
+import { toast } from "react-toastify";
 
 const SingInPage = () => {
 
@@ -20,7 +21,6 @@ const SingInPage = () => {
         e.preventDefault()
         const formData = new FormData(e.target)
         const userData = Object.fromEntries(formData.entries())
-        console.log(userData);
 
         const {data, error} = await authClient.signIn.email({
             email: userData.email,
@@ -105,7 +105,7 @@ const SingInPage = () => {
           </div>
         </Form>
 
-        <div className="flex justify-center items-center gap-3">
+        <div className="flex justify-center items-center max-w-xl gap-3">
           <Separator />
           <div className="whitespace-nowrap"> Or sign up with </div>
           <Separator />

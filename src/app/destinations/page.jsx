@@ -2,6 +2,7 @@ import DestinationCard from "@/components/DestinationCard";
 import { getDestinations } from "@/lib/data";
 
 const DestinationsPage = async () => {
+
   const destinations = await getDestinations();
   return (
     <div>
